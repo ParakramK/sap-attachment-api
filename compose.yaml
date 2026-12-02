@@ -1,0 +1,20 @@
+name: sap-attachment-api
+
+services:
+  api:
+    image: ghcr.io/parakramk/sap-attachment-api:latest
+    env_file: .env
+    volumes:
+      - data:/data
+    networks:
+      app-network:
+        aliases:
+          - sap-attachment-api
+
+volumes:
+  data:
+
+networks:
+  app-network:
+    external: true
+    name: app-network
